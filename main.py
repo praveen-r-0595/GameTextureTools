@@ -86,7 +86,7 @@ bottomRow = [
 fullLayout = [
     #[sg.Text(text="Texture Packer", key='mainTitle', font=("Helvetica", 32))],
     [sg.Canvas(size=(1,10))],
-    [sg.Image("images/LogoGTT.png", key="logo", size=(400,200)), sg.Canvas(size=(50, 10)),sg.Canvas(size=(1, 600), background_color="#ffffff"), sg.Canvas(size=(20, 10)), sg.Column(leftlayout, element_justification='c'), sg.Canvas(size=(20, 10)),
+    [sg.Image("images/LogoGTTRect.png", key="logo", size=(440,200)), sg.Canvas(size=(50, 10)),sg.Canvas(size=(1, 600), background_color="#ffffff"), sg.Canvas(size=(20, 10)), sg.Column(leftlayout, element_justification='c'), sg.Canvas(size=(20, 10)),
      sg.Canvas(size=(1, 600), background_color="#ffffff"), sg.Canvas(size=(20, 10)),
      sg.Column(rightColumn, element_justification='c')],
     [sg.Column(bottomRow, element_justification='c')]
