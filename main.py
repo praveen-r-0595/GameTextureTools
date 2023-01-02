@@ -72,7 +72,7 @@ bottomRow = [
 
     [sg.Text('Select Save Location', key='justtext')],
 
-    [sg.Text('', key='saveloc'), ],
+    [sg.Multiline('', key='saveloc', size=(20,2), no_scrollbar =True), ],
 
     [sg.Canvas(size=(10, 2))],
 
@@ -111,9 +111,7 @@ fullLayout = [
 
     [
         sg.Column(middlecolumn, element_justification='c', expand_x=True, expand_y=True),
-        sg.Canvas(size=(20, 10)),
-        sg.Canvas(size=(1, 600), background_color="#ffffff"),
-        sg.Canvas(size=(20, 10)),
+        sg.Canvas(size=(1, 800), background_color="#ffffff"),
         sg.Column(rightColumn, element_justification='c',)
     ],
 
