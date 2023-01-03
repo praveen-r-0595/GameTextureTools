@@ -17,7 +17,6 @@ defaultimg = 'images\default.png'
 
 print(w, h)
 
-butimg = cv2.imread('images/button.png')
 
 sg.set_options(ttk_theme='alt', use_ttk_buttons=True, button_element_size=(10,1), border_width=0,)
 
