@@ -1,7 +1,7 @@
 import PySimpleGUI as sg
 import cv2
 import os
-from fullmapsLocations import *
+from finalmapsLocations import *
 from locations import Locations as locs
 import functions as fun
 import container as cont
@@ -17,10 +17,9 @@ defaultimg = 'images\default.png'
 
 print(w, h)
 
+butimg = cv2.imread('images/button.png')
 
-
-def fNoAlbedoFound():
-    pop = sg.popup("No Albedo Map Found")
+sg.set_options(ttk_theme='alt', use_ttk_buttons=True, button_element_size=(10,1), border_width=0,)
 
 # Menu Definition
 """
@@ -31,19 +30,25 @@ menu_def = [
 """
 
 # Create Container for the images
-albedo_cont = cont.imageContainer(defaultimg, 'Albedo', buttonkey='selAlbedo', imgId='Albedoimg', editID="AlbedoeditKey").drawLayout()
-rough_cont = cont.imageContainer(defaultimg, 'Roughness', buttonkey='selRough', imgId='Roughimg', editID="RougheditKey").drawLayout()
-metal_cont = cont.imageContainer(defaultimg, 'Metallic', buttonkey='selMetal', imgId='Metalimg', editID="MetaleditKey").drawLayout()
-normal_cont = cont.imageContainer(defaultimg, 'Normal', buttonkey='selNormal', imgId='Normalimg', editID="NormaleditKey").drawLayout()
+albedo_cont = cont.imageContainer(defaultimg, 'Albedo', buttonkey='selAlbedo', imgId='Albedoimg',
+                                  editID="AlbedoeditKey").fDrawLayout()
+rough_cont = cont.imageContainer(defaultimg, 'Roughness', buttonkey='selRough', imgId='Roughimg',
+                                 editID="RougheditKey").fDrawLayout()
+metal_cont = cont.imageContainer(defaultimg, 'Metallic', buttonkey='selMetal', imgId='Metalimg',
+                                 editID="MetaleditKey").fDrawLayout()
+normal_cont = cont.imageContainer(defaultimg, 'Normal', buttonkey='selNormal', imgId='Normalimg',
+                                  editID="NormaleditKey").fDrawLayout()
 
-height_cont = cont.imageContainer(defaultimg, 'Height', buttonkey='selHeight', imgId='Heightimg', editID="HeighteditKey").drawLayout()
-ao_cont = cont.imageContainer(defaultimg, 'AO', buttonkey='selAo', imgId='Aoimg', editID="AOeditKey").drawLayout()
-emit_cont = cont.imageContainer(defaultimg, 'Emission', buttonkey='selEmission', imgId='Emissionimg', editID="EmissioneditKey").drawLayout()
-opacity_cont = cont.imageContainer(defaultimg, 'Opacity', buttonkey='selOpacity', imgId='Opacityimg', editID="OpacityeditKey").drawLayout()
-
+height_cont = cont.imageContainer(defaultimg, 'Height', buttonkey='selHeight', imgId='Heightimg',
+                                  editID="HeighteditKey").fDrawLayout()
+ao_cont = cont.imageContainer(defaultimg, 'AO', buttonkey='selAo', imgId='Aoimg', editID="AOeditKey").fDrawLayout()
+emit_cont = cont.imageContainer(defaultimg, 'Emission', buttonkey='selEmission', imgId='Emissionimg',
+                                editID="EmissioneditKey").fDrawLayout()
+opacity_cont = cont.imageContainer(defaultimg, 'Opacity', buttonkey='selOpacity', imgId='Opacityimg',
+                                   editID="OpacityeditKey").fDrawLayout()
 
 middlecolumn = [
-[sg.Canvas(size=(1, 50))],
+    [sg.Canvas(size=(1, 50))],
     # [sg.Menu(menu_def)], #Menu Declaration
 
     # [sg.Canvas(size=(w, 1))],
@@ -51,12 +56,11 @@ middlecolumn = [
     [sg.Column(albedo_cont, element_justification='c'), sg.Column(rough_cont, element_justification='c'),
      sg.Column(metal_cont, element_justification='c'), sg.Column(normal_cont, element_justification='c'), ],
 
-    [sg.Canvas(size=(10, 2))],
+    [sg.Canvas(size=(10, 20))],
 
     [sg.Column(height_cont, element_justification='c'), sg.Column(ao_cont, element_justification='c'),
-     sg.Column(emit_cont, element_justification='c'),sg.Column(opacity_cont, element_justification='c')],
+     sg.Column(emit_cont, element_justification='c'), sg.Column(opacity_cont, element_justification='c')],
     [sg.Canvas(size=(1, 10))],
-
 
 ]
 
@@ -66,69 +70,107 @@ titleimage = [
 
 bottomRow = [
 
-    [sg.Canvas(size=(100, 1), background_color="#ffffff")],
+    [sg.Canvas(size=(200, 1), background_color="#ffffff")],
 
-    [sg.Canvas(size=(1, 10))],
+    [sg.Canvas(size=(1, 2))],
 
     [sg.Text('Select Save Location', key='justtext')],
 
-    [sg.Multiline('', key='saveloc', size=(20,2), no_scrollbar =True), ],
+    [sg.Multiline('', key='saveloc', size=(20, 2), no_scrollbar=True), ],
 
     [sg.Canvas(size=(10, 2))],
 
-    [sg.FolderBrowse('Select Location', key='selectLoc', target='selectLoc', enable_events=True, size=(20, 2), )],
-    [ sg.Button(button_text='Pack Textures', key='packtex', size=(20, 2), )],
+    [sg.FolderBrowse('Select Location', key='selectLoc', target='selectLoc', enable_events=True, size=(20, 1), )],
+    [sg.Button(button_text='Pack Textures', key='packtex', size=(20, 1), mouseover_colors='#006600')],
+    [sg.Canvas(size=(200, 1), background_color="#ffffff")],
+    [sg.Radio('Unreal Engine', group_id="RADIO1", default=True, key='ue4'), ],
+    [sg.Radio('Unity Engine', group_id="RADIO1", default=False, key='unity')], [sg.Canvas(size=(100, 1)), ],
+    [sg.Canvas(size=(200, 1), background_color="#ffffff")],
+    [sg.Combo(["Irregular", "512", "1024", '2048', '4096'], key="texturesize", default_value='1024', size=(15, 20),), ],
 
-    [sg.Radio('Unreal Engine', "RADIO1", default=True, key='ue4'),],
-     [sg.Radio('Unity Engine', "RADIO1", default=False, key='unity')], [sg.Canvas(size=(100, 1)),],
-    [ sg.Combo(["Irregular", "512", "1024", '2048', '4096'], key="texturesize", default_value='1024', size=(10, 20)), ],
+    [sg.Canvas(size=(200, 1), background_color="#ffffff")],
 
-    [sg.Canvas(size=(80, 10)), ],
-
-    [sg.Button(button_text='EXIT', key='Exit', size=(10, 1), mouseover_colors="#ff1a1a"), ],
+    [sg.Button(button_text='EXIT', key='Exit', size=(10, 1), mouseover_colors="#ff1a1a"), sg.Button(button_text='EDIT', key='editorwindow', size=(10,1)) ],
 
 ]
-
 
 rightColumn = [
-    [sg.Column(titleimage, element_justification='c', expand_x=True, expand_y=True),],
-    #[sg.Text("CREATION TOOLS", key='creationtitle', font=("Arial Black", 14))],
-    [sg.Canvas(size=(1, 5))],
-    [sg.Button(button_text='Create Normal From Albedo', key='createNormal', size=(25, 2), )],
-    [sg.Canvas(size=(10, 5))],
-    [sg.Button(button_text='Create Height From Albedo', key='createHeight', size=(25, 2), )],
-    [sg.Canvas(size=(10, 5))],
-    [sg.FilesBrowse(button_text='Load All Maps', key='allmaps', target='allmaps', size=(25, 2), enable_events=True,
+    [sg.Column(titleimage, element_justification='c', expand_x=True, expand_y=True), ],
+    # [sg.Text("CREATION TOOLS", key='creationtitle', font=("Arial Black", 14))],
+    [sg.Canvas(size=(1, 2))],
+    [sg.Button(button_text='Create Normal From Albedo', key='createNormal', size=(25, 1) )],
+    [sg.Canvas(size=(10, 2))],
+    [sg.Button(button_text='Create Height From Albedo', key='createHeight', size=(25, 1), )],
+    [sg.Canvas(size=(10, 2))],
+    [sg.FilesBrowse(button_text='Load All Maps', key='allmaps', target='allmaps', size=(25, 1), enable_events=True,
                     tooltip="Maps must be prefixed with _mapname(EG: _Albedo, _normal)")],
     [sg.Text("All  Maps must be prefixed with _mapname       (EG: _Albedo, _normal) to load them", size=(35, None),
-             font=("Helvetica", 9), text_color="yellow"), ],
+             font=("Helvetica", 8), text_color="yellow"), ],
     [sg.Column(bottomRow, element_justification='c')]
 ]
+
 
 fullLayout = [
     # [sg.Text(text="Texture Packer", key='mainTitle', font=("Helvetica", 32))],
 
-
     [
         sg.Column(middlecolumn, element_justification='c', expand_x=True, expand_y=True),
-        sg.Canvas(size=(1, 800), background_color="#ffffff"),
-        sg.Column(rightColumn, element_justification='c',)
+        sg.Canvas(size=(1, 900), background_color="#ffffff"),
+        sg.Column(rightColumn, element_justification='c', )
     ],
-
-
 
 ]
 
-# Window Component
+
+editWindowLeft= [
+    [sg.Image(source=vFinalNormal ,size=(500, 500))],
+]
+editWindowRight = [
+    [sg.Slider(range=(0, 100), default_value=50, resolution=1, size=(40, 10), orientation='horizontal', key='slidval1',
+               enable_events=True, disable_number_display=True),
+     sg.Text(text=int(50), key='slidervalue1', font=("Arial Black", 14))],
+    [sg.Slider(range=(0, 100), default_value=50, resolution=1, size=(40, 10), orientation='horizontal', key='slidval2',
+               enable_events=True, disable_number_display=True),
+     sg.Text(text=int(50), key='slidervalue2', font=("Arial Black", 14))],
+]
+
+editWindowFull = [
+    [sg.Column(editWindowLeft, element_justification='c'),sg.Column(editWindowRight, element_justification='c')],
+]
+
+#The Below code is to create a new window while keeping main window blocked. you can also use new thread to use main window withour blocking
+def CreateEditWindow():
+    editWindow = None
+    editWindow = sg.Window('Edit Window', editWindowFull, keep_on_top=True).finalize()
+    while True:
+        editevent, editvalues = editWindow.read()
+        if editevent == 'slidval1':
+            editWindow['slidervalue1'].update(int(editvalues['slidval1']))
+
+        if editevent == sg.WINDOW_CLOSED or editevent == 'Exit':
+            print('editwindow closed')
+            break
+    editWindow.close()
+
+
+
+
+
+# Main Window Component
 window = sg.Window('Games Texture Packer', fullLayout, size=(w, h), no_titlebar=False, grab_anywhere=True,
-                   element_justification='c', element_padding=5, resizable=True, font=("Helvetica", 12),
-                   location=(w - 1020, 5), margins=(10, 10), keep_on_top=False).finalize()
+                   element_justification='c', element_padding=5, resizable=True, ttk_theme="clam", font=("Helvetica", 12),
+                   location=(w - 1020, 5), margins=(5, 5), keep_on_top=False, titlebar_background_color='#060606').finalize()
 window.set_icon("images\Icon.ico")
 window.Maximize()
 
 # Event Loop (for buttons event id is also the key)
 while True:  # Event Loop
     event, values = window.read()  # This functions will store all events and values of windows in respective variables
+
+
+
+    if event == 'editorwindow':
+        CreateEditWindow()
 
     if event == 'allmaps':
 
@@ -162,7 +204,6 @@ while True:  # Event Loop
 
     # Albedo Image Update
     if event == 'selAlbedo':
-
         print("enter Albedo Function")
 
         locs.AlbedoLocation = values['selAlbedo']
@@ -252,19 +293,24 @@ while True:  # Event Loop
 
     if event == "createNormal":
         if locs.AlbedoLocation == None:
-            fNoAlbedoFound()
+            fun.fNoAlbedoFound()
 
         else:
 
             fun.createNormalMap(locs.AlbedoLocation)
+
+            #fun.createThumbail(vFinalNormal, isGreyscale=False)
+
+            # window['Normalimg'].update('tempfile.png')
+            # os.remove('tempfile.png')
 
     if event == "createHeight":
         if locs.AlbedoLocation == None:
-            fNoAlbedoFound()
+            fun.fNoAlbedoFound()
 
         else:
 
-            fun.createNormalMap(locs.AlbedoLocation)
+            fun.createHeightlMap(locs.AlbedoLocation)
 
 window.close()
 

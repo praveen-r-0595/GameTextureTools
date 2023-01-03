@@ -2,13 +2,14 @@
 
 import PySimpleGUI as sg
 import cv2
-import os
 import numpy as np
 import locations
+from finalmapsLocations import *
 
 w, h = sg.Window.get_screen_size()
 imgwidth = 350
 imgheight = 350
+
 squareimg = (imgwidth, imgwidth)
 
 
@@ -18,8 +19,10 @@ def createThumbail(location, isGreyscale):
 
     if isGreyscale == False:
         path = cv2.imread(location)
+        print(path.shape)
     else:
         path = cv2.imread(location, cv2.IMREAD_GRAYSCALE)
+        print(path.shape)
 
     thumbnail = cv2.resize(path, dsize)
 
@@ -72,7 +75,12 @@ def createNormalMapStyle(imglocation):
 """
 
 
+def fNoAlbedoFound():
+    sg.popup_no_border("No Albedo Map Found", title='Error')
+
+
 def packForUE4(size):
+
     Albedo = cv2.imread(locations.Locations.AlbedoLocation).astype(np.float32)
 
     '''The below code till write function will make the albedo texture into PBR Values
@@ -102,17 +110,18 @@ def packForUE4(size):
     ue4Normal = np.zeros((Albedo.shape[0], Albedo.shape[1], 3), dtype=np.uint32)
     ue4HEO = np.zeros((Albedo.shape[0], Albedo.shape[1], 3), dtype=np.uint32)
 
-   # ue4Albedo[:, :, 0] = Ab
-   # ue4Albedo[:, :, 1] = Ag
-   # ue4Albedo[:, :, 2] = Ar
 
-   # createdColorimg = ue4Albedo
+# ue4Albedo[:, :, 0] = Ab
+# ue4Albedo[:, :, 1] = Ag
+# ue4Albedo[:, :, 2] = Ar
 
-   # cv2.imwrite("createdColor.png", createdColorimg)
+# createdColorimg = ue4Albedo
 
-    # ue4Albedo[0] = Ab
-    # np.reshape(ue4Albedo, Albedo)
-    # ue4Albedo[0] = Albedo[0]
+# cv2.imwrite("createdColor.png", createdColorimg)
+
+# ue4Albedo[0] = Ab
+# np.reshape(ue4Albedo, Albedo)
+# ue4Albedo[0] = Albedo[0]
 
 
 def packForUNITY(size):
@@ -133,6 +142,14 @@ def printAdds():
     print("Emit " + str(locations.Locations.EmitLocation))
     print("Opacity " + str(locations.Locations.OpacityLocation))
 
+
+def createHeightlMap(imglocation):
+    # Load the height map image
+
+    height_map = cv2.imread(imglocation, cv2.IMREAD_GRAYSCALE)
+
+
+    cv2.imwrite(vFinalHeight, height_map)
 
 def createNormalMap(imglocation):
     # Load the height map image
@@ -158,8 +175,8 @@ def createNormalMap(imglocation):
     dx = cv2.Sobel(filtered_height_map, cv2.CV_32F, 1, 0, ksize=3)
     dy = cv2.Sobel(filtered_height_map, cv2.CV_32F, 0, 1, ksize=3)
 
-   # cv2.imshow("dx", dx)
-   # cv2.imshow("dy", dy)
+    # cv2.imshow("dx", dx)
+    # cv2.imshow("dy", dy)
 
     # Calculate the magnitude and direction of the image gradient
     magnitude, angle = cv2.cartToPolar(dx, dy, angleInDegrees=True)
@@ -187,5 +204,10 @@ def createNormalMap(imglocation):
     normal_map[:, :, 1] = normalized_normal_vector_8bit[:, :, 1]
     normal_map[:, :, 0] = normalized_normal_vector_8bit[:, :, 2]
 
+
+
     # Save the normal map image
-    cv2.imwrite('images/created/normal_map.png', normal_map)
+    cv2.imwrite(vFinalNormal, normal_map)
+
+
+

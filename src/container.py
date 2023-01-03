@@ -17,16 +17,16 @@ class imageContainer:
         self.EditID = editID
         # print(self.keyval)
 
-    def drawLayout(self):
+    def fDrawLayout(self):
         container = [
 
             [sg.Image(filename=self.address, size=squareimg, key=self.imageKey, expand_x=True, expand_y=True)],
 
 
-
-            [sg.FileBrowse( button_text=self.buttontext, size=(20, 2), key=self.buttonKey, enable_events=True,
+            [sg.Canvas(size=(10,2))],
+            [sg.FileBrowse( button_text=self.buttontext, size=(20, 1), key=self.buttonKey, enable_events=True,
                            file_types=(("Jpeg", "*.jpg"), ("PNG", "*.png"), ("Tiff", "*.tiff"), ("BMP", "*.bmp")), target=self.buttonKey),
-             sg.Button(button_text='Edit', key = self.EditID, size = (10, 2), enable_events=True)],
+             sg.Button(button_text='Edit', key = self.EditID, size = (10, 1), enable_events=True)],
 
 
             # in PySimpleGui Key value of button is also the event
