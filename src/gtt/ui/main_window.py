@@ -104,7 +104,7 @@ class MainWindow(QMainWindow):
         self.setMinimumSize(1220, 680)
         self.resize(1380, 840)
         self.setAcceptDrops(True)
-
+        self.setWindowState(Qt.WindowState.WindowMaximized)
         self.setWindowIcon(get_app_icon())
 
         self.controller = ProjectController(self)

@@ -1,4 +1,4 @@
-"""Compatibility entry point for launching Game Texture Tools."""
+"""Entry point for launching Game Texture Tools."""
 
 from gtt.app import main
 
