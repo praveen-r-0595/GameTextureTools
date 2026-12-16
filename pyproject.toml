@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "game-texture-tools"
+version = "3.1.0"
+description = "Streamlined 3D-first PySide6 PBR texture generator and game-engine channel packer."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "PySide6>=6.7",
+    "numpy>=1.26",
+    "Pillow>=10.3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+build = [
+    "pyinstaller>=6.10",
+]
+
+[project.scripts]
+game-texture-tools = "gtt.app:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/gtt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
